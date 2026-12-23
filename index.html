@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Paalam 2026, Hello 2027</title>
+<meta name="theme-color" content="#090D16">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paalam 2026, Hello 2027">
+<meta property="og:description" content="Leave a note before the year ends. No login required; open to everyone.">
+<meta property="og:url" content="https://YOUR-DOMAIN/">
+<meta property="og:image" content="https://YOUR-DOMAIN/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Paalam 2026, Hello 2027">
+<meta name="twitter:description" content="Leave a note on the freedom wall. No login required.">
+<meta name="twitter:image" content="https://YOUR-DOMAIN/og.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<header>
+ <h1>Paalam 2026, Hello 2027</h1>
+ <p>Leave something behind before the year ends. No login required; everyone is welcome.</p>
+ <div id="countdown" role="timer"></div>
+ <p class="wall-stats"><b id="total">–</b> notes on the wall <span aria-hidden="true">·</span> <b id="online">1</b> here now</p>
+ <div class="header-actions">
+  <button id="spark">✨ Light a Sparkler</button>
+  <button id="forBtn">Find a note for me</button>
+  <button id="fw" aria-pressed="false">🎆 Fireworks</button>
+  <a class="facebook-link" href="https://web.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Facebook profile" title="Facebook"><span aria-hidden="true">f</span></a>
+ </div>
+</header>
+<nav>
+ <div id="filters"></div>
+ <div class="row">
+    <input id="search" type="search" placeholder="Search names or words" aria-label="Search notes">
+    <select id="sort" aria-label="Sort notes"><option value="new">Newest</option><option value="top">Most reactions</option><option value="random">Random note</option></select>
+ </div>
+</nav>
+<section class="wall-intro" aria-labelledby="wall-prompt-title">
+ <div class="wall-prompt">
+  <span class="prompt-mark" aria-hidden="true">✦</span>
+  <h2 id="wall-prompt-title">Leave a little something here.</h2>
+  <p>A thought, a wish, or a fresh start for the year ahead.</p>
+  <div class="prompt-actions">
+   <button id="promptWrite" class="primary">Write a note</button>
+    <button id="promptVoice" class="voice-cta">🎙️ Record a voice message</button>
+   <button id="exploreWall">Explore the messages ↓</button>
+  </div>
+ </div>
+</section>
+<main id="wall" aria-live="polite"></main>
+<button id="fab">＋ Write a note</button>
+<div id="modal" class="overlay" hidden>
+ <form id="form" class="sheet" autocomplete="off">
+    <button type="button" class="close" aria-label="Exit note editor"><span aria-hidden="true">✕</span><span>Exit</span></button>
+  <h2>Write a note</h2>
+  <div class="row"><input name="username" maxlength="25" placeholder="Your name or alias" required><button type="button" id="dice" aria-label="Random nickname">🎲</button></div>
+  <input name="recipient" maxlength="25" placeholder="To: name or nickname (optional)">
+  <div class="message-modes" role="group" aria-label="Message type">
+   <button type="button" id="textMode" class="on" aria-pressed="true">Write a note</button>
+   <button type="button" id="voiceMode" aria-pressed="false">Record a voice message</button>
+  </div>
+  <div id="textComposer">
+   <textarea name="message" maxlength="280" rows="5" placeholder="What would you like to leave behind in 2026?" required></textarea>
+   <small id="count">0/280</small>
+  </div>
+  <section id="voiceComposer" hidden aria-label="Voice message recorder">
+   <p class="voice-help">Record up to 60 seconds. Your browser may ask for microphone access.</p>
+   <div class="voice-controls">
+    <button type="button" id="recordVoice">● Start recording</button>
+    <button type="button" id="stopVoice" disabled>Stop</button>
+    <button type="button" id="redoVoice" hidden>Record again</button>
+    <span id="voiceTime" role="timer">0:00 / 1:00</span>
+   </div>
+   <audio id="voicePlayback" controls preload="metadata" hidden></audio>
+   <small id="voiceStatus" role="status">No recording yet.</small>
+  </section>
+  <select name="category" aria-label="Category"></select>
+  <select name="color" aria-label="Card color"><option value="0">Cream Paper</option><option value="1">Midnight Blue</option><option value="2">Noche Buena Red</option><option value="3">Emerald Pine</option><option value="4">Starlight Gold</option><option value="5">Sparkler Black</option></select>
+    <select name="songPick" aria-label="Choose a song"></select>
+    <input name="songCustom" maxlength="60" placeholder="Or add your own song">
+  <label id="capRow"><input type="checkbox" name="capsule"> Lock as a 2027 Time Capsule (Opens Jan 1, 2027 at 12:00 AM PHT)</label>
+    <label id="burnRow" hidden><input type="checkbox" name="burn"> Burn this note after 60 seconds</label>
+  <input name="website" class="hp" tabindex="-1" aria-hidden="true">
+  <button id="post" class="primary">Pin note</button>
+ </form>
+</div>
+<div id="preview" class="overlay" hidden><div class="sheet"><button type="button" class="close" aria-label="Exit share preview"><span aria-hidden="true">✕</span><span>Exit</span></button><h2>Your share card</h2><p>Save the image and share it to your story.</p><img alt="Your share card"><a class="primary" download="paalam2026.png">Download PNG</a></div></div>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="profanity.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
