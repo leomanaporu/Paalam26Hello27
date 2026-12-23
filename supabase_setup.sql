@@ -176,5 +176,23 @@ begin
  update public.notes set is_hidden=true where id=row_id; return true;
 end $$;
 
-revoke all on function public.get_notes(uuid,timestamptz,uuid,int,text,text,text),public.note_count(),public.post_note(jsonb),public.increment_reaction(uuid,text),public.report_note(uuid,text),public.admin_hide(uuid,text) from public,anon,authenticated;
+create or replace function public.admin_list(p_secret text) returns jsonb language plpgsql stable security definer set search_path=public,private,pg_temp as $$
+declare note_rows jsonb;
+begin
+ if not exists(select 1 from private.admin where key=p_secret) then
+  return jsonb_build_object('authorized',false,'notes','[]'::jsonb);
+ end if;
+ select coalesce(jsonb_agg(to_jsonb(n) order by n.reports desc,n.created_at desc),'[]'::jsonb) into note_rows
+ from (
+  select id,username,recipient_name,recipient,message,audio_path,category,reports,is_hidden,created_at
+  from public.notes
+  where expires_at is null or expires_at>now()
+  order by reports desc,created_at desc
+  limit 300
+ ) n;
+ return jsonb_build_object('authorized',true,'notes',note_rows);
+end $$;
+
+revoke all on function public.get_notes(uuid,timestamptz,uuid,int,text,text,text),public.note_count(),public.post_note(jsonb),public.increment_reaction(uuid,text),public.report_note(uuid,text),public.admin_hide(uuid,text),public.admin_list(text) from public,anon,authenticated;
 grant execute on function public.get_notes(uuid,timestamptz,uuid,int,text,text,text),public.note_count(),public.post_note(jsonb),public.increment_reaction(uuid,text),public.report_note(uuid,text) to anon;
+grant execute on function public.admin_hide(uuid,text),public.admin_list(text) to anon;

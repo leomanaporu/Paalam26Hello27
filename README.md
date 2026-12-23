@@ -34,10 +34,14 @@ A public, no-login New Year freedom wall. Visitors can leave short text notes or
 1. Create a Supabase project.
 2. In `supabase_setup.sql`, replace `CHANGE-ME-to-a-long-random-secret` with a long random value before running the script. Keep this value private; it is not a browser credential.
 3. Run the full script in the Supabase Dashboard SQL Editor. It creates or upgrades `public.notes`, `public.reports`, private rate-limit tables, indexes, RLS policies, RPC functions, and the `voice-messages` Storage bucket. It is designed to preserve existing notes and tables.
-4. In `app.js`, set `SUPABASE_URL` and `SUPABASE_ANON_KEY` to the project URL and **public anon/publishable key only**. Never put a `service_role` key, database password, or admin secret in frontend code.
+4. In `supabase_config.js`, set `SUPABASE_URL` and `SUPABASE_ANON_KEY` to the project URL and **public anon/publishable key only**. Never put a `service_role` key, database password, or admin secret in frontend code.
 5. Confirm the Storage bucket is public for playback, limited to 5 MB per file, and accepts `audio/webm` and `audio/mp4`. The SQL creates the anonymous upload policy for the `voice/` object path.
 6. Confirm Realtime is enabled for the project. Note arrivals are broadcast by the `post_note` RPC without including note bodies.
 7. Test a text note, a voice note, a report, a time capsule, and a permalink before sharing the public URL.
+
+## Moderation
+
+The admin panel is available at `/adminpanel-crowdcontrol/`. Before running `supabase_setup.sql`, replace the `private.admin` key placeholder with a long, randomly generated secret. Enter that secret in the panel when prompted; it stays in the current page session and is never embedded in frontend code. The panel loads recent notes and reports and hides selected notes from the public wall. Keep the key private and use HTTPS in deployment.
 
 The site has no authenticated users. Anonymous Storage uploads and the public audio bucket mean anyone can upload eligible audio and access published voice messages. Review Supabase Storage usage limits and project quotas before launch. The client ID cooldown is a basic anti-spam layer, not proof of identity; the SQL also applies an atomic global post cap.
 

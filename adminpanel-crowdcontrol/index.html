@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#090D16">
+ <title>Crowd Control | Paalam 2026</title>
+ <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="../style.css">
+ <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ <script defer src="../supabase_config.js"></script>
+ <script defer src="admin.js"></script>
+</head>
+<body class="admin-page">
+ <main class="admin-shell">
+  <header class="admin-heading">
+   <p class="admin-kicker">Paalam 2026, Hello 2027</p>
+   <h1>Crowd Control</h1>
+   <p>Review reports and remove content that violates the wall's rules.</p>
+  </header>
+  <section id="login-view" class="admin-login" aria-labelledby="login-title">
+   <h2 id="login-title">Admin access</h2>
+   <form id="login-form">
+    <label for="admin-secret">Moderation key</label>
+    <input id="admin-secret" type="password" autocomplete="current-password" required>
+    <button class="primary" type="submit">Unlock panel</button>
+   </form>
+    <div id="demo-access" class="demo-access" hidden>
+     <button id="demo-preview" type="button">Open demo preview</button>
+     <p>Uses sample notes only. Demo removals do not affect real messages.</p>
+    </div>
+   <p id="login-status" class="admin-status" role="status"></p>
+  </section>
+  <section id="panel-view" hidden aria-labelledby="queue-title">
+    <p id="demo-banner" class="demo-banner" hidden>DEMO PREVIEW · Sample content only. Changes stay in this preview and are not sent to Supabase.</p>
+   <div class="admin-toolbar">
+    <div>
+     <h2 id="queue-title">Moderation queue</h2>
+     <p id="queue-count" class="admin-muted"></p>
+    </div>
+    <div class="admin-actions">
+      <input id="queue-search" type="search" placeholder="Search messages" aria-label="Search messages, authors, or recipients">
+     <select id="queue-filter" aria-label="Filter notes">
+      <option value="all">All recent</option>
+      <option value="reported">Reported</option>
+     </select>
+     <button id="refresh-queue" type="button" aria-label="Refresh queue" title="Refresh queue">↻</button>
+     <button id="lock-panel" type="button">Lock panel</button>
+    </div>
+   </div>
+   <p id="panel-status" class="admin-status" role="status"></p>
+   <div id="moderation-list" class="moderation-list" aria-live="polite"></div>
+  </section>
+ </main>
+</body>
+</html>

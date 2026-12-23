@@ -1,6 +1,3 @@
-const SUPABASE_URL = 'YOUR_SUPABASE_URL';
-const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
-
 const UNLOCK = Date.parse('2027-01-01T00:00:00+08:00');
 const CATS = { paalam:'🕯️ Goodbye 2026', hello:'🎆 Hello 2027', unsent:'💌 Unsent / Heartfelt', pasko:'🎄 Holiday Wishes', burn:'🔥 2026 Burn Book' };
 const VOICE_BUCKET = 'voice-messages';
