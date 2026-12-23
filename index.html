@@ -8,13 +8,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Paalam 2026, Hello 2027">
 <meta property="og:description" content="Leave a note before the year ends. No login required; open to everyone.">
-<meta property="og:url" content="https://YOUR-DOMAIN/">
-<meta property="og:image" content="https://YOUR-DOMAIN/og.png">
+<meta property="og:url" content="https://YOUR-DOMAIN.example/">
+<meta property="og:image" content="https://YOUR-DOMAIN.example/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Paalam 2026, Hello 2027">
 <meta name="twitter:description" content="Leave a note on the freedom wall. No login required.">
-<meta name="twitter:image" content="https://YOUR-DOMAIN/og.png">
+<meta name="twitter:url" content="https://YOUR-DOMAIN.example/">
+<meta name="twitter:image" content="https://YOUR-DOMAIN.example/og.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -39,6 +41,10 @@
     <select id="sort" aria-label="Sort notes"><option value="new">Newest</option><option value="top">Most reactions</option><option value="random">Random note</option></select>
  </div>
 </nav>
+<div id="errorBanner" class="error-banner" role="alert" hidden>
+ <span id="errorText">Could not load messages.</span>
+ <button id="retryLoad" type="button">Retry</button>
+</div>
 <section class="wall-intro" aria-labelledby="wall-prompt-title">
  <div class="wall-prompt">
   <span class="prompt-mark" aria-hidden="true">✦</span>
@@ -51,7 +57,13 @@
   </div>
  </div>
 </section>
-<main id="wall" aria-live="polite"></main>
+<main id="wall" aria-live="polite">
+ <div class="skeleton-card" aria-hidden="true"></div>
+ <div class="skeleton-card" aria-hidden="true"></div>
+ <div class="skeleton-card" aria-hidden="true"></div>
+</main>
+<button id="loadMore" class="load-more" type="button" hidden>Load more notes</button>
+<button id="newNotes" class="new-notes-pill" type="button" hidden></button>
 <button id="fab">＋ Write a note</button>
 <div id="modal" class="overlay" hidden>
  <form id="form" class="sheet" autocomplete="off">
@@ -64,8 +76,8 @@
    <button type="button" id="voiceMode" aria-pressed="false">Record a voice message</button>
   </div>
   <div id="textComposer">
-   <textarea name="message" maxlength="280" rows="5" placeholder="What would you like to leave behind in 2026?" required></textarea>
-   <small id="count">0/280</small>
+  <textarea name="message" maxlength="500" rows="5" placeholder="What would you like to leave behind in 2026?" required></textarea>
+  <small id="count" class="char-count">0 / 500</small>
   </div>
   <section id="voiceComposer" hidden aria-label="Voice message recorder">
    <p class="voice-help">Record up to 60 seconds. Your browser may ask for microphone access.</p>
@@ -88,10 +100,10 @@
   <button id="post" class="primary">Pin note</button>
  </form>
 </div>
-<div id="preview" class="overlay" hidden><div class="sheet"><button type="button" class="close" aria-label="Exit share preview"><span aria-hidden="true">✕</span><span>Exit</span></button><h2>Your share card</h2><p>Save the image and share it to your story.</p><img alt="Your share card"><a class="primary" download="paalam2026.png">Download PNG</a></div></div>
+<div id="preview" class="overlay" hidden><div class="sheet"><button type="button" class="close" aria-label="Exit share preview"><span aria-hidden="true">✕</span><span>Exit</span></button><h2>Your share card</h2><p>Press and hold the image to save it to your photos.</p><img alt="Your share card"><a class="primary" download="paalam2026.png">Download PNG</a></div></div>
 <div id="toast" role="status"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="profanity.js"></script>
-<script src="app.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="profanity.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>
